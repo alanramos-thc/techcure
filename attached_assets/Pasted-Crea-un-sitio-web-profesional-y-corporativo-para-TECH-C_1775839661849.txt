@@ -1,0 +1,31 @@
+Crea un sitio web profesional y corporativo para "TECH CURE – IT Solutions", una empresa que ofrece soluciones tecnológicas integrales que abarcan desde la venta hasta la instalación y el soporte técnico.
+CONFIGURACIÓN TÉCNICA OBLIGATORIA: Al configurar el proyecto, crea siempre un archivo vercel.json en la raíz para asegurar el despliegue correcto de una SPA con Vite. El archivo debe tener exactamente esta configuración: framework: "vite", outputDirectory: "dist/public", y una regla de rewrites que redirija todas las rutas (source: "/(.*)") a /index.html.
+ESTÉTICA Y DISEÑO:
+•	Paleta de Colores: Azul profundo (#1F3A5F) para branding y botones; Azul acero (#2E5C76) para secciones y cards; Gris oscuro (#2B2B2B) para textos; Gris claro (#F4F6F8) para fondos; Turquesa tecnológico (#00A8A8) para acentos y highlights.
+•	Estilo: Profesional, tecnológico, con navegación simple y rápida.
+•	Iconografía: Usa iconos modernos de seguridad, redes y hardware (Lucide React o FontAwesome).
+•	Interactividad: Implementa scroll suave, animaciones fade-in y estados de hover en botones.
+ESTRUCTURA DE SECCIONES:
+1.	HERO SECTION:
+o	Mensaje claro: "Soporte, Redes y Seguridad".
+o	Subtítulo: "Soluciones tecnológicas completas: desde la venta hasta la implementación y mantenimiento".
+o	CTA principal: "Solicitar Cotización".
+2.	SERVICIOS (Apartados Grandes y Destacados):
+o	CCTV / Videovigilancia: Venta, instalación y mantenimiento. Incluye marcas como Hikvision, Dahua y Tiandy. Detalla cámaras IP/Analógicas, sistemas NVR/DVR y monitoreo remoto para hogar, negocio e industria.
+o	Redes y Conectividad: Diseño e implementación. Configuración de routers, switches y access points. Redes empresariales/domésticas, segmentación (VLANs), optimización y troubleshooting.
+o	Soporte Técnico: Mantenimiento preventivo y correctivo de Computadoras, Laptops e Impresoras. Servicios de diagnóstico, limpieza y upgrades.
+o	Venta de Tecnología: Venta de cámaras, computadoras, impresoras, switches, gateways y accesorios. Destaca la asesoría para compra según necesidad.
+3.	ALCANCE COMERCIAL (Highlight):
+o	Enfatiza que Tech Cure cubre TODO el ecosistema IT: No solo venden, también instalan y dan soporte.
+4.	PORTAFOLIO:
+o	Sección visual de "Casos Reales" con fotos (placeholders de Unsplash) y descripciones técnicas breves de instalaciones realizadas.
+5.	NOSOTROS:
+o	Enfoque en soluciones confiables, escalables y amplia experiencia técnica.
+6.	CONTACTO Y FOOTER:
+o	Formulario de contacto funcional.
+o	Botón flotante de WhatsApp directo.
+o	Información de correo, teléfono y ubicación.
+o	Footer con links rápidos y copyright "Diseñado por Alan".
+CONSIDERACIONES MÓVILES:
+•	Diseño 100% responsive (mobile-first).
+•	Menú hamburguesa animado y botones touch-friendly.

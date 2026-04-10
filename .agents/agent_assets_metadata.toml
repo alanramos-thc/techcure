@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "-dlz0EIsk8a2fh_tF1QY5"
+uri = "file://artifacts/mockup-sandbox/public/images/techcure-hero.png"
+type = "image"
+title = "Hero background with abstract IT network"
+
+[[generated]]
+id = "PQ3re3ev09-9-kp_Mwc73"
+uri = "file://artifacts/mockup-sandbox/public/images/techcure-cctv.png"
+type = "image"
+title = "Professional CCTV installation in office"
+
+[[generated]]
+id = "f7cikOJ8JgQfGt8zMjMzd"
+uri = "file://artifacts/mockup-sandbox/public/images/techcure-network.png"
+type = "image"
+title = "Clean server rack with ethernet cables"
+
+[[generated]]
+id = "yDQzeYEMK2CC4nbYxTZkN"
+uri = "file://artifacts/mockup-sandbox/public/images/techcure-repair.png"
+type = "image"
+title = "Technician repairing laptop motherboard"
