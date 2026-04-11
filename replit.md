@@ -1,44 +1,55 @@
-# Workspace
+# TECH CURE – IT Solutions
 
-## Overview
+## Project Structure
 
-npm workspace monorepo using TypeScript. Each package manages its own dependencies.
+This is a standard Vite + React application. No workspace/monorepo — everything is at the root.
+
+```
+/
+├── src/                  # React source code
+│   ├── pages/Home.tsx    # Main landing page (all sections)
+│   ├── components/ui/    # shadcn/ui components
+│   ├── hooks/            # React hooks
+│   ├── lib/utils.ts      # Utility functions
+│   ├── App.tsx           # App shell with router
+│   ├── main.tsx          # Entry point
+│   └── index.css         # Global styles + Tailwind theme
+├── public/
+│   ├── images/           # AI-generated brand images (hero, CCTV, network, repair)
+│   └── favicon.svg
+├── index.html            # HTML entry point
+├── vite.config.ts        # Vite configuration
+├── tsconfig.json         # TypeScript configuration
+├── components.json       # shadcn/ui config
+└── package.json          # Dependencies and scripts
+```
 
 ## Stack
 
-- **Monorepo tool**: npm workspaces
-- **Node.js version**: 24
-- **Package manager**: npm (package-lock.json present)
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+- **Framework**: React 19 + Vite 7
+- **Styling**: Tailwind CSS v4 + tw-animate-css
+- **Components**: shadcn/ui (New York style)
+- **Animations**: Framer Motion
+- **Routing**: Wouter
+- **Forms**: React Hook Form + Zod
+- **Icons**: Lucide React
 
-## Artifacts
+## Brand
 
-### TECH CURE – IT Solutions (`artifacts/tech-cure`)
-- **Kind**: react-vite, served at `/`
-- **Purpose**: Corporate landing page for TECH CURE IT Solutions
-- **Stack**: React + Vite + Tailwind + framer-motion + shadcn/ui
-- **Brand Colors**: Primary #1F3A5F (deep blue), Accent #00A8A8 (tech teal)
-- **Sections**: Hero, Trust Highlights, Services (CCTV/Networks/Support/Sales), Portfolio, About, Contact, Footer
-- **Features**: Sticky nav, hamburger mobile menu, scroll animations, floating WhatsApp button, toast contact form
-- **Images**: `public/images/techcure-*.png` (AI-generated hero, CCTV, network, repair)
+- **Primary**: `#1F3A5F` (deep navy blue)
+- **Accent**: `#00A8A8` (tech teal)
+- **Background**: `#F4F6F8`
+- **Text**: `#2B2B2B`
 
-### Canvas / Mockup Sandbox (`artifacts/mockup-sandbox`)
-- **Kind**: design (local prototyping only, not deployable)
-- **Purpose**: UI prototyping sandbox for canvas iframe previews
+## Commands
 
-### API Server (`artifacts/api-server`)
-- **Kind**: api, served at `/api`
-- **Purpose**: Shared Express 5 backend, currently minimal (health check only)
+```bash
+npm install      # Install dependencies
+npm run dev      # Start dev server (http://localhost:5173)
+npm run build    # Build for production (outputs to dist/)
+npm run preview  # Preview production build
+```
 
-## Key Commands
+## Sections
 
-- `npm run dev` — starts the TECH CURE website dev server
-- `npm run dev -w @workspace/tech-cure` — same but explicit workspace filter
-- `npm run build` — typecheck + build all packages
-- `npm run typecheck` — full typecheck across all packages
-- `npm install` — install dependencies and update package-lock.json
+Hero → Trust Highlights → Services (CCTV / Networks / Support / Equipment) → Portfolio → About → Contact Form → Footer
