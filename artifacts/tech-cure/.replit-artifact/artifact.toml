@@ -15,10 +15,10 @@ paths = [ "/" ]
 localPort = 20931
 
 [services.development]
-run = "pnpm --filter @workspace/tech-cure run dev"
+run = "npm run dev -w @workspace/tech-cure"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/tech-cure", "run", "build" ]
+build = [ "npm", "run", "build", "-w", "@workspace/tech-cure" ]
 publicDir = "artifacts/tech-cure/dist/public"
 serve = "static"
 

@@ -2,13 +2,13 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+npm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
 ## Stack
 
-- **Monorepo tool**: pnpm workspaces
+- **Monorepo tool**: npm workspaces
 - **Node.js version**: 24
-- **Package manager**: pnpm
+- **Package manager**: npm (package-lock.json present)
 - **TypeScript version**: 5.9
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
@@ -30,7 +30,6 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ### Canvas / Mockup Sandbox (`artifacts/mockup-sandbox`)
 - **Kind**: design (local prototyping only, not deployable)
 - **Purpose**: UI prototyping sandbox for canvas iframe previews
-- **Mockups**: `src/components/mockups/tech-cure/TechCure.tsx` — original design mockup
 
 ### API Server (`artifacts/api-server`)
 - **Kind**: api, served at `/api`
@@ -38,11 +37,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Key Commands
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
-- `pnpm --filter @workspace/tech-cure run dev` — run TECH CURE frontend locally
-
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+- `npm run dev` — starts the TECH CURE website dev server
+- `npm run dev -w @workspace/tech-cure` — same but explicit workspace filter
+- `npm run build` — typecheck + build all packages
+- `npm run typecheck` — full typecheck across all packages
+- `npm install` — install dependencies and update package-lock.json
