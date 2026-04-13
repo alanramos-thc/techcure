@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Shield,
   Wifi,
   Monitor,
   ShoppingCart,
@@ -14,9 +13,7 @@ import {
   X,
   Check,
   Star,
-  ArrowRight,
   Laptop,
-  MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +21,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from '@emailjs/browser';
+const brands = ["Hikvision", "Dahua", "WesternDigital"];
 
 const scrollTo = (id: string) => {
   const el = document.getElementById(id);
@@ -79,13 +78,41 @@ export default function Home() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
-    await new Promise((r) => setTimeout(r, 800));
-    setSending(false);
-    toast({
-      title: "¡Mensaje enviado!",
-      description: "Nos pondremos en contacto contigo a la brevedad.",
-    });
-    setFormData({ name: "", company: "", email: "", phone: "", message: "" });
+
+    const SERVICE_ID = "service_5t22lw6"; 
+    const TEMPLATE_ID = "template_zdfq77w";
+    const PUBLIC_KEY = "J2Qpy5iJBfzsIaVvC"; 
+
+    try {
+      const result = await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          from_phone: formData.phone,
+          company: formData.company || "Particular",
+          message: formData.message,
+        },
+        PUBLIC_KEY 
+      );
+
+      if (result.status === 200) {
+        toast({
+          title: "¡Mensaje enviado!",
+          description: "Nos pondremos en contacto contigo a la brevedad.",
+        });
+        setFormData({ name: "", company: "", email: "", phone: "", message: "" });
+      }
+    } catch (error: any) {
+      console.error("Error detallado:", error);
+      toast({
+        title: "Error de configuración",
+        variant: "destructive",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -101,20 +128,18 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between">
             <button
-              className="flex items-center group"
+              className="flex items-center group transition-transform duration-300 hover:scale-105"
               onClick={() => scrollTo("inicio")}
             >
-              <div className="w-10 h-10 bg-primary text-white flex items-center justify-center rounded-lg mr-3 shadow-lg group-hover:bg-accent transition-colors duration-300">
-                <Shield size={22} />
-              </div>
-              <div className="text-left">
-                <p className={`text-xl font-bold tracking-tight leading-none ${isScrolled ? "text-primary" : "text-white"}`}>
-                  TECH CURE
-                </p>
-                <p className={`text-[0.6rem] uppercase tracking-widest font-semibold ${isScrolled ? "text-accent" : "text-teal-200"}`}>
-                  IT Solutions
-                </p>
-              </div>
+              <img
+                src="/images/logo.png"
+                alt="TECH CURE Logo"
+                className={`h-10 md:h-16 w-auto transition-all duration-300 ${
+                  isScrolled 
+                    ? "brightness-100" 
+                    : "brightness-0 invert"
+                }`}
+              />
             </button>
 
             {/* Desktop Nav */}
@@ -223,14 +248,7 @@ export default function Home() {
                 </p>
               </FadeIn>
 
-              <FadeIn delay={0.3} className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  size="lg"
-                  className="bg-accent hover:bg-accent/90 text-white px-8 h-14 text-base shadow-lg shadow-accent/25"
-                  onClick={() => scrollTo("servicios")}
-                >
-                  Explorar Servicios <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
+              <FadeIn delay={0.3} className="flex flex-col sm:flex-row gap-4 mb-20 md:mb-28">
                 <Button
                   size="lg"
                   variant="outline"
@@ -244,8 +262,14 @@ export default function Home() {
           </div>
 
           <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-[60px] md:h-[100px] fill-background">
-              <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.3,200.75,108Z" />
+            <svg 
+              viewBox="0 0 1440 120" 
+              preserveAspectRatio="none" 
+              className="relative block w-full h-[50px] md:h-[90px] fill-background"
+            >
+              <path 
+                d="M0,96L48,85.3C96,75,192,53,288,53.3C384,53,480,75,576,90.7C672,107,768,117,864,106.7C960,96,1056,64,1152,53.3C1248,43,1344,53,1392,58.7L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"
+              ></path>
             </svg>
           </div>
         </section>
@@ -320,10 +344,20 @@ export default function Home() {
                     </p>
                     <div className="mt-auto">
                       <p className="text-sm font-bold text-slate-900 mb-3">Marcas principales:</p>
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {["Hikvision", "Dahua", "Tiandy"].map((b) => (
-                          <Badge key={b} variant="secondary" className="bg-slate-100 text-slate-700 hover:bg-slate-200">{b}</Badge>
-                        ))}
+                      <div className="relative overflow-hidden mb-8 h-16 flex items-center bg-slate-50/50 rounded-lg border border-slate-100">
+                        <div className="flex animate-infinite-scroll w-max">
+                          {[...brands, ...brands].map((brand, index) => (
+                            <div key={index} className="flex items-center justify-center mx-8 min-w-[120px]">
+                              <img 
+                                src={`/logos/${brand.toLowerCase()}.png`} 
+                                alt={brand}
+                                className="h-8 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-110 transition-all duration-300 cursor-pointer"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                        <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
+                        <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
                       </div>
                       <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-colors" onClick={() => scrollTo("contacto")}>
                         Cotizar Sistema
@@ -538,11 +572,11 @@ export default function Home() {
 
                 <div className="grid grid-cols-2 gap-8 mt-12 pt-12 border-t border-white/10">
                   <div>
-                    <h4 className="text-4xl font-black text-accent mb-2">+10</h4>
+                    <h4 className="text-4xl font-black text-accent mb-2">+40</h4>
                     <p className="text-sm text-slate-400 font-medium uppercase tracking-wide">Años de Experiencia</p>
                   </div>
                   <div>
-                    <h4 className="text-4xl font-black text-accent mb-2">500+</h4>
+                    <h4 className="text-4xl font-black text-accent mb-2">2+</h4>
                     <p className="text-sm text-slate-400 font-medium uppercase tracking-wide">Proyectos Exitosos</p>
                   </div>
                 </div>
@@ -561,8 +595,12 @@ export default function Home() {
                     className="rounded-xl w-full h-80 object-cover shadow-2xl"
                   />
                 </div>
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary p-6 rounded-2xl shadow-xl text-center border border-white/10">
-                  <Shield className="w-12 h-12 text-accent mx-auto mb-3" />
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary p-6 rounded-2xl shadow-xl text-center border border-white/10 flex flex-col items-center">
+                  <img
+                    src="/images/logo-blanco.png"
+                    alt="TECH CURE Logo Blanco"
+                    className="h-10 md:h-16 w-auto mb-3"
+                  />
                   <h4 className="font-bold text-xl text-white">Garantía Total</h4>
                   <p className="text-sm text-white/70 mt-1">En todos nuestros servicios</p>
                 </div>
@@ -587,9 +625,9 @@ export default function Home() {
 
                   <div className="space-y-8">
                     {[
-                      { icon: Phone, label: "Teléfono", value: "+1 234 567 8900" },
-                      { icon: Mail, label: "Email", value: "info@techcure.com" },
-                      { icon: MapPin, label: "Ubicación", value: "Centro Empresarial IT\nLatinoamérica" },
+                      { icon: Phone, label: "Teléfono", value: "+52 844 000 0000" },
+                      { icon: Mail, label: "Email", value: "ventas@techcure.com.mx" },
+                      { icon: MapPin, label: "Ubicación", value: "tu mamá" },
                     ].map(({ icon: Icon, label, value }) => (
                       <div key={label} className="flex items-start">
                         <div className="bg-white/10 p-3 rounded-lg mr-4 shrink-0">
@@ -610,13 +648,39 @@ export default function Home() {
                     <span className="text-xs font-medium text-white/40">Síguenos</span>
                     <div className="h-px bg-white/20 flex-grow" />
                   </div>
-                  <div className="flex justify-center gap-4 mt-5">
-                    {["in", "fb", "ig"].map((s) => (
-                      <div key={s} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors cursor-pointer">
-                        <span className="text-xs font-bold">{s}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <div className="flex justify-center gap-5 mt-5">
+                      {[
+                        { 
+                          name: "Facebook", 
+                          svg: (
+                            <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white group-hover:fill-white/90" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03.283-1.5 1.5-1.5H18V2.62c-.783-.1-2.15-.22-3.573-.22C11.63 2.4 9.5 4.115 9.5 7.5v2h-3v4h3V22h4.5v-8.5Z"/>
+                            </svg>
+                          ), 
+                          link: "#" 
+                        },
+                        { 
+                          name: "Instagram", 
+                          svg: (
+                            <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white group-hover:fill-white/90" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12 2c3.259 0 3.668.012 4.952.07 1.282.059 2.157.262 2.924.56.792.308 1.463.72 2.132 1.39.67.669 1.082 1.34 1.39 2.132.298.767.501 1.642.56 2.924C23.988 10.332 24 10.741 24 14s-.012 3.668-.07 4.952c-.059 1.282-.262 2.157-.56 2.924a5.811 5.811 0 0 1-1.39 2.132 5.811 5.811 0 0 1-2.132 1.39c-.767.298-1.642.501-2.924.56C15.668 23.988 15.259 24 12 24s-3.668-.012-4.952-.07c-1.282-.059-2.157-.262-2.924-.56a5.811 5.811 0 0 1-2.132-1.39 5.811 5.811 0 0 1-1.39-2.132c-.298-.767-.501-1.642-.56-2.924C.012 17.668 0 17.259 0 14s.012-3.668.07-4.952c.059-1.282.262-2.157.56-2.924.308-.792.72-1.463 1.39-2.132.669-.67 1.34-1.082 2.132-1.39.767-.298 1.642-.501 2.924-.56C8.332 2.012 8.741 2 12 2Zm0 5.833A6.167 6.167 0 1 0 12 20.167a6.167 6.167 0 0 0 0-12.334Zm0 10.167a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0-2.88 1.44 1.44 0 0 0 0 2.88Z"/>
+                            </svg>
+                          ), 
+                          link: "#" 
+                        }
+                      ].map((social, i) => (
+                        <a 
+                          key={i} 
+                          href={social.link} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          aria-label={`Seguir en ${social.name}`}
+                          className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-all duration-300 group hover:scale-110 active:scale-95 border border-white/5 shadow-inner"
+                        >
+                          {social.svg}
+                        </a>
+                      ))}
+                    </div>
                 </div>
               </div>
 
@@ -629,7 +693,6 @@ export default function Home() {
                     <div className="space-y-1.5">
                       <label className="text-sm font-medium text-slate-700">Nombre Completo</label>
                       <Input
-                        placeholder="Juan Pérez"
                         className="bg-slate-50 border-slate-200 h-12"
                         required
                         value={formData.name}
@@ -639,7 +702,6 @@ export default function Home() {
                     <div className="space-y-1.5">
                       <label className="text-sm font-medium text-slate-700">Empresa (Opcional)</label>
                       <Input
-                        placeholder="Tu Empresa S.A."
                         className="bg-slate-50 border-slate-200 h-12"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -652,7 +714,6 @@ export default function Home() {
                       <label className="text-sm font-medium text-slate-700">Correo Electrónico</label>
                       <Input
                         type="email"
-                        placeholder="juan@ejemplo.com"
                         className="bg-slate-50 border-slate-200 h-12"
                         required
                         value={formData.email}
@@ -663,7 +724,6 @@ export default function Home() {
                       <label className="text-sm font-medium text-slate-700">Teléfono</label>
                       <Input
                         type="tel"
-                        placeholder="+1 234 567 890"
                         className="bg-slate-50 border-slate-200 h-12"
                         required
                         value={formData.phone}
@@ -702,10 +762,11 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center">
-              <div className="w-8 h-8 bg-primary text-white flex items-center justify-center rounded mr-2">
-                <Shield size={16} />
-              </div>
-              <span className="text-white font-bold text-xl tracking-tight">TECH CURE</span>
+                  <img
+                    src="/images/logo-blanco.png"
+                    alt="TECH CURE Logo Blanco"
+                    className="h-10 md:h-16 w-auto mb-3"
+                  />
             </div>
 
             <div className="flex flex-wrap justify-center gap-6 text-sm">
@@ -729,7 +790,6 @@ export default function Home() {
 
           <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-sm gap-2">
             <p>&copy; {new Date().getFullYear()} TECH CURE IT Solutions. Todos los derechos reservados.</p>
-            <p>Diseñado por Alan</p>
           </div>
         </div>
       </footer>
@@ -742,7 +802,13 @@ export default function Home() {
         className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 hover:shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all duration-300 flex items-center justify-center group"
         aria-label="Contactar por WhatsApp"
       >
-        <MessageCircle size={26} className="group-hover:animate-pulse" />
+      <svg 
+          viewBox="0 0 24 24" 
+          className="w-7 h-7 fill-white group-hover:animate-pulse" 
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
       </a>
     </div>
   );
